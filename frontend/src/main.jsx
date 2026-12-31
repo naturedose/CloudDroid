@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
-import { Activity, Android, Box, Cpu, HardDrive, Plus, Power, RefreshCw, Smartphone, Trash2, X } from "lucide-react";
+import { Activity, Box, Cpu, HardDrive, Plus, Power, RefreshCw, Smartphone, Trash2, X } from "lucide-react";
 import "./style.css";
 
 function App() {
