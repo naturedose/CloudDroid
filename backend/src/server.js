@@ -47,7 +47,7 @@ function validateConfig(body = {}) {
 }
 
 async function pullImage(image) {
-  const stream = await pullImage(image);
+  const stream = await docker.pull(image);
   await new Promise((resolve, reject) => docker.modem.followProgress(stream, (err) => err ? reject(err) : resolve()));
 }
 
