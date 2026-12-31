@@ -46,6 +46,18 @@ function validateConfig(body = {}) {
   return { androidVersion, memoryMb, cpuLimit };
 }
 
+async function pullImage(image) {
+  const stream = await pullImage(image);
+  await new Promise((resolve, reject) => docker.modem.followProgress(stream, (err) => err ? reject(err) : resolve()));
+}
+
+async function managedContainer(id) {
+  const container = docker.getContainer(id);
+  const info = await container.inspect();
+  if (info.Config.Labels?.[LABEL] !== "true") throw new Error("Container is not managed by CloudDroid.");
+  return container;
+}
+
 async function listManaged() {
   const containers = await docker.listContainers({ all: true, filters: { label: [LABEL + "=true"] } });
   return containers.map((c) => ({
@@ -105,12 +117,12 @@ app.post("/api/devices", async (req, res) => {
 });
 
 app.post("/api/devices/:id/start", async (req, res) => {
-  try { await docker.getContainer(req.params.id).start(); res.json({ ok: true }); }
+  try { await (await managedContainer(req.params.id)).start(); res.json({ ok: true }); }
   catch (error) { res.status(400).json({ error: error.message }); }
 });
 
 app.post("/api/devices/:id/stop", async (req, res) => {
-  try { await docker.getContainer(req.params.id).stop({ t: 10 }); res.json({ ok: true }); }
+  try { await (await managedContainer(req.params.id)).stop({ t: 10 }); res.json({ ok: true }); }
   catch (error) { res.status(400).json({ error: error.message }); }
 });
 
