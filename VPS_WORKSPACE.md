@@ -27,7 +27,7 @@ Clone the repository on the VPS first if the script is not present.
 
 From the repository root, run:
 
-    VPS_HOST=user@YOUR_VPS_IP ./scripts/deploy-vps.sh
+    VPS_HOST=user@YOUR_VPS_IP bash scripts/deploy-vps.sh
 
 The script creates a Docker SSH context and runs Docker Compose against the VPS. If .env does not exist, it creates one with a random API token. Keep .env private and never commit it.
 
