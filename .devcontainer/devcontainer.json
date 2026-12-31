@@ -1,0 +1,18 @@
+{
+  "name": "CloudDroid VPS Workspace",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+  "features": {
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {},
+    "ghcr.io/devcontainers/features/node:1": { "version": "22" }
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": ["ms-azuretools.vscode-docker", "redhat.vscode-yaml"]
+    }
+  },
+  "postCreateCommand": "sudo apt-get update && sudo apt-get install -y openssh-client curl",
+  "forwardPorts": [8080],
+  "portsAttributes": {
+    "8080": { "label": "CloudDroid dashboard", "onAutoForward": "notify" }
+  }
+}
